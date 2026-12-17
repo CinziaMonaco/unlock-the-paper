@@ -176,7 +176,9 @@
   .key.g{background:var(--g); color:#fff} .key.y{background:var(--y); color:#fff} .key.x{background:var(--x); color:#fff}
   @media (max-width:380px){ .krow{gap:3px} .key{height:48px; font-size:14px} }
   .toast{min-height:24px; text-align:center; font-weight:800; color:var(--accent)}
-  .hint{text-align:center; font-size:14px; color:var(--muted); min-height:44px; display:flex; align-items:center; justify-content:center}
+  .wd-actions{display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap; margin:4px 0}
+  .hint-text{text-align:center; font-size:14px; color:var(--muted); margin:6px 0 2px}
+  .hint-text:empty{display:none}
 
   /* ---------- Final ---------- */
   .trophies{font-size:34px; letter-spacing:6px; margin:4px 0 10px}
@@ -283,7 +285,11 @@
       <p class="muted" id="wdIntro"></p>
       <div class="board" id="board"></div>
       <div class="toast" id="toast" aria-live="polite"></div>
-      <div class="hint" id="hintBox"><button class="btn ghost small" id="hintBtn">💡 Need a hint?</button></div>
+      <div class="hint-text" id="hintText"></div>
+      <div class="wd-actions" id="wdActions">
+        <button class="btn ghost small" id="hintBtn">💡 Need a hint?</button>
+        <button class="btn small" id="submitBtn">Submit ✓</button>
+      </div>
       <div class="kbd" id="kbd"></div>
       <div class="done-box" id="wdDone">
         <div class="reveal" id="wdCaption"></div>
@@ -680,7 +686,8 @@ const WD = (() => {
       else if(e.key === 'Backspace') press('BACK');
       else if(/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
     });
-    $('hintBtn').onclick = () => { $('hintBox').textContent = '💡 ' + P.wordle.hint };
+    $('hintBtn').onclick = () => { $('hintText').textContent = '💡 ' + P.wordle.hint; $('hintBtn').style.display = 'none' };
+    $('submitBtn').onclick = () => press('ENTER');
   }
 
   const cells = r => $('board').children[r].children;
@@ -718,7 +725,7 @@ const WD = (() => {
         over = true;
         if(win){ $('board').children[thisRow].classList.add('win'); confetti(); buzz([60,40,60]) }
         toast(win ? ['Genius!','Brilliant!','Great!','Nice!','Good!','Phew!'][Math.min(thisRow,5)] : `The word was ${W}`, 0);
-        $('kbd').style.display = 'none'; $('hintBox').style.display = 'none';
+        $('kbd').style.display = 'none'; $('wdActions').style.display = 'none'; $('hintText').style.display = 'none';
         $('wdCaption').innerHTML = P.wordle.caption; $('wdDone').classList.add('show');
         setTimeout(()=>$('wdDone').scrollIntoView({behavior: REDUCED?'auto':'smooth', block:'nearest'}), 300);
       } else buzz(15);
